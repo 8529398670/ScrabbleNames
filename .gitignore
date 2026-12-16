@@ -91,3 +91,17 @@ extensions/browser-connector/amo-key
 /extensions/gdocs-addon/site/js/
 /extensions/gdocs-addon/site/vendor/
 /extensions/gdocs-addon/site/api/
+
+# Go web server
+/server
+!/server/
+/manage
+!/manage/
+/scrabble-names
+/scrabble-names.exe
+*.test
+*.out
+coverage.html
+*.prof
+go.work
+go.work.sum
