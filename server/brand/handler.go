@@ -98,7 +98,10 @@ func Build( brand Brand , own []byte ) ( result map[ string ]file ) {
 	svg := brand.SVG()
 	if len( own ) > 0 {
 		if source , _ , err := image.Decode( bytes.NewReader( own ) ); err == nil {
-			picture = func( size int , rounded bool ) ( image.Image ) { return Scaled( source , size ) }
+			picture = func( size int , rounded bool ) ( image.Image ) {
+				if rounded { return Scaled( source , size ) }
+				return Filled( source , size )
+			}
 			svg = WrapPNG( PNG( Scaled( source , 512 ) ) )
 		}
 	}

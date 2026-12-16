@@ -186,6 +186,19 @@ func Scaled( source image.Image , size int ) ( result *image.RGBA ) {
 	return
 }
 
+// Filled is Scaled with no transparency, for the home-screen icon: a phone
+// paints see-through corners black. They get the color at the middle of the
+// picture's top edge, or white where that is see-through too.
+func Filled( source image.Image , size int ) ( result *image.RGBA ) {
+	bounds := source.Bounds()
+	ground := color.RGBAModel.Convert( source.At( bounds.Min.X + bounds.Dx() / 2 , bounds.Min.Y ) ).( color.RGBA )
+	if ground.A < 255 { ground = color.RGBA{ 255 , 255 , 255 , 255 } }
+	result = image.NewRGBA( image.Rect( 0 , 0 , size , size ) )
+	xdraw.Draw( result , result.Bounds() , image.NewUniform( ground ) , image.Point{} , xdraw.Src )
+	xdraw.CatmullRom.Scale( result , result.Bounds() , source , bounds , xdraw.Over , nil )
+	return
+}
+
 // PNG encodes a picture.
 func PNG( picture image.Image ) ( result []byte ) {
 	var buffer bytes.Buffer
